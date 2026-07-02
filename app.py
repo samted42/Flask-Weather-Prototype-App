@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import os
 import requests
 from dotenv import load_dotenv
@@ -97,3 +98,97 @@ def index():
 
 if __name__ == "__main__":
     app.run(debug=True)
+=======
+import os
+import requests
+from dotenv import load_dotenv
+from flask import Flask, render_template, request
+
+load_dotenv()
+app = Flask(__name__)
+
+OPENWEATHERMAP_API_KEY = os.environ.get("OPENWEATHERMAP_API_KEY")
+if OPENWEATHERMAP_API_KEY and OPENWEATHERMAP_API_KEY.strip() != "your_openweathermap_api_key_here":
+    print("OPENWEATHERMAP_API_KEY loaded from environment.")
+    print(f"OPENWEATHERMAP_API_KEY length: {len(OPENWEATHERMAP_API_KEY)} characters")
+else:
+    print("OPENWEATHERMAP_API_KEY not loaded or is a placeholder; using prototype mock weather data.")
+
+WEATHER_API_URL = "https://api.openweathermap.org/data/2.5/weather"
+
+
+def get_mock_weather(city_name: str):
+    return {
+        "city": city_name.title(),
+        "temperature": 21,
+        "description": "Partly cloudy",
+        "humidity": 64,
+        "wind_speed": 5.2,
+        "icon": "03d",
+        "source": "prototype",
+    }
+
+
+def get_weather(city_name: str):
+    if not OPENWEATHERMAP_API_KEY or OPENWEATHERMAP_API_KEY.strip() == "your_openweathermap_api_key_here":
+        weather = get_mock_weather(city_name)
+        return weather, None
+
+    params = {
+        "q": city_name,
+        "appid": OPENWEATHERMAP_API_KEY,
+        "units": "metric",
+    }
+
+    try:
+        response = requests.get(WEATHER_API_URL, params=params, timeout=10)
+        response.raise_for_status()
+        data = response.json()
+
+        weather = {
+            "city": f"{data.get('name')}, {data.get('sys', {}).get('country')}",
+            "temperature": data.get("main", {}).get("temp"),
+            "description": data.get("weather", [])[0].get("description", "").title(),
+            "humidity": data.get("main", {}).get("humidity"),
+            "wind_speed": data.get("wind", {}).get("speed"),
+            "icon": data.get("weather", [])[0].get("icon"),
+            "source": "openweathermap",
+        }
+
+        return weather, None
+    except requests.exceptions.HTTPError as exc:
+        if response.status_code == 401:
+            return None, "Invalid OpenWeatherMap API key. Please check your API key and try again."
+        if response.status_code == 404:
+            return None, "City not found. Please check the spelling and try again."
+        try:
+            error_data = response.json()
+            error_message = error_data.get("message")
+        except ValueError:
+            error_message = None
+        if error_message:
+            return None, f"Weather service error {response.status_code}: {error_message}"
+        return None, f"Weather service returned an error: {response.status_code}."
+    except requests.exceptions.RequestException:
+        return None, "Unable to reach the weather service. Please try again later."
+
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    weather = None
+    error = None
+    city = None
+
+    if request.method == "POST":
+        city = request.form.get("city", "").strip()
+        if city:
+            weather, error = get_weather(city)
+        else:
+            error = "Please enter a city name."
+
+    return render_template("index.html", weather=weather, error=error, city=city)
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
+>>>>>>> 1ad994d (Initial Flask weather app scaffold)

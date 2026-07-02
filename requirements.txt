@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 Flask>=3.0
 requests>=2.31
 python-dotenv>=1.0
 pytest>=8.0
 beautifulsoup4>=4.12
+=======
+Flask>=3.0
+requests>=2.31
+python-dotenv>=1.0
+>>>>>>> 1ad994d (Initial Flask weather app scaffold)
