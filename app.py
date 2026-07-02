@@ -107,14 +107,20 @@ from flask import Flask, render_template, request
 load_dotenv()
 app = Flask(__name__)
 
+API_KEY_PLACEHOLDER = "your_openweathermap_api_key_here"
+
 OPENWEATHERMAP_API_KEY = os.environ.get("OPENWEATHERMAP_API_KEY")
-if OPENWEATHERMAP_API_KEY and OPENWEATHERMAP_API_KEY.strip() != "your_openweathermap_api_key_here":
+if OPENWEATHERMAP_API_KEY and OPENWEATHERMAP_API_KEY.strip() != API_KEY_PLACEHOLDER:
     print("OPENWEATHERMAP_API_KEY loaded from environment.")
     print(f"OPENWEATHERMAP_API_KEY length: {len(OPENWEATHERMAP_API_KEY)} characters")
 else:
     print("OPENWEATHERMAP_API_KEY not loaded or is a placeholder; using prototype mock weather data.")
 
 WEATHER_API_URL = "https://api.openweathermap.org/data/2.5/weather"
+
+
+def load_api_key():
+    return os.environ.get("OPENWEATHERMAP_API_KEY")
 
 
 def get_mock_weather(city_name: str):
@@ -130,13 +136,14 @@ def get_mock_weather(city_name: str):
 
 
 def get_weather(city_name: str):
-    if not OPENWEATHERMAP_API_KEY or OPENWEATHERMAP_API_KEY.strip() == "your_openweathermap_api_key_here":
+    openweathermap_api_key = load_api_key()
+    if not openweathermap_api_key or openweathermap_api_key.strip() == API_KEY_PLACEHOLDER:
         weather = get_mock_weather(city_name)
         return weather, None
 
     params = {
         "q": city_name,
-        "appid": OPENWEATHERMAP_API_KEY,
+        "appid": openweathermap_api_key,
         "units": "metric",
     }
 
