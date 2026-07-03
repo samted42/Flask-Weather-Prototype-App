@@ -77,18 +77,66 @@
             border-radius: 12px;
         }
 
-        .weather-details {
-            line-height: 1.5;
+        .weather-card {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            border: 1px solid #dfe3ea;
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
         }
 
-        .weather-details strong {
-            display: block;
-            margin-bottom: 0.45rem;
+        .weather-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .temperature {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1d4ed8;
+        }
+
+        .description {
+            margin-top: 0.25rem;
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        .weather-body {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .weather-details {
+            display: grid;
+            gap: 0.7rem;
+            line-height: 1.4;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.65rem 0.85rem;
+            background: #eff6ff;
+            border-radius: 12px;
+            color: #334155;
+            font-weight: 500;
         }
 
         .icon img {
-            width: 100px;
-            height: 100px;
+            width: 120px;
+            height: 120px;
+        }
+
+        .source {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #64748b;
         }
 
         .meta {
@@ -121,20 +169,33 @@
 
         {% if weather %}
         <div class="weather-card">
-            <div class="weather-details">
-                <strong>{{ weather.city }}</strong>
-                <div>{{ weather.description }}</div>
-                <div class="meta">Temperature: {{ weather.temperature }}°C</div>
-                <div class="meta">Humidity: {{ weather.humidity }}%</div>
-                <div class="meta">Wind: {{ weather.wind_speed }} m/s</div>
+            <div class="weather-header">
+                <div>
+                    <strong>{{ weather.city }}</strong>
+                    <div class="description">{{ weather.description }}</div>
+                </div>
+                <div class="temperature">{{ weather.temperature }}°C</div>
             </div>
-            <div class="icon">
-                <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="Weather icon">
+
+            <div class="weather-body">
+                <div class="icon">
+                    <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="Weather icon">
+                </div>
+                <div class="weather-details">
+                    <div class="detail-row"><span>Feels like</span><span>{{ weather.feels_like }}°C</span></div>
+                    <div class="detail-row"><span>Humidity</span><span>{{ weather.humidity }}%</span></div>
+                    <div class="detail-row"><span>Wind</span><span>{{ weather.wind_speed }} m/s</span></div>
+                    <div class="detail-row"><span>Pressure</span><span>{{ weather.pressure }} hPa</span></div>
+                    <div class="detail-row"><span>Sunrise</span><span>{{ weather.sunrise }}</span></div>
+                    <div class="detail-row"><span>Sunset</span><span>{{ weather.sunset }}</span></div>
+                </div>
             </div>
+
+            <div class="source">Data from OpenWeatherMap {% if weather.source == 'prototype' %}(prototype){% endif %}</div>
         </div>
         {% endif %}
 
-        <div class="footer">Powered by OpenWeatherMap</div>
+        <div class="footer">Built with Flask and OpenWeatherMap</div>
     </div>
 </body>
 

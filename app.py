@@ -101,6 +101,7 @@ if __name__ == "__main__":
 =======
 import os
 import requests
+from datetime import datetime, timezone, timedelta
 from dotenv import load_dotenv
 from flask import Flask, render_template, request
 
@@ -117,19 +118,33 @@ else:
     print("OPENWEATHERMAP_API_KEY not loaded or is a placeholder; using prototype mock weather data.")
 
 WEATHER_API_URL = "https://api.openweathermap.org/data/2.5/weather"
+WEATHER_ICON_URL = "https://openweathermap.org/img/wn/{icon}@2x.png"
 
 
 def load_api_key():
     return os.environ.get("OPENWEATHERMAP_API_KEY")
 
 
+def format_local_time(timestamp: int | None, timezone_offset: int | None):
+    if timestamp is None:
+        return "N/A"
+
+    offset = timezone_offset or 0
+    local_time = datetime.fromtimestamp(timestamp, tz=timezone.utc) + timedelta(seconds=offset)
+    return local_time.strftime("%I:%M %p").lstrip("0")
+
+
 def get_mock_weather(city_name: str):
     return {
         "city": city_name.title(),
         "temperature": 21,
+        "feels_like": 20,
         "description": "Partly cloudy",
         "humidity": 64,
         "wind_speed": 5.2,
+        "pressure": 1014,
+        "sunrise": "6:15 AM",
+        "sunset": "8:42 PM",
         "icon": "03d",
         "source": "prototype",
     }
@@ -155,9 +170,13 @@ def get_weather(city_name: str):
         weather = {
             "city": f"{data.get('name')}, {data.get('sys', {}).get('country')}",
             "temperature": data.get("main", {}).get("temp"),
+            "feels_like": data.get("main", {}).get("feels_like"),
             "description": data.get("weather", [])[0].get("description", "").title(),
             "humidity": data.get("main", {}).get("humidity"),
             "wind_speed": data.get("wind", {}).get("speed"),
+            "pressure": data.get("main", {}).get("pressure"),
+            "sunrise": format_local_time(data.get("sys", {}).get("sunrise"), data.get("timezone")),
+            "sunset": format_local_time(data.get("sys", {}).get("sunset"), data.get("timezone")),
             "icon": data.get("weather", [])[0].get("icon"),
             "source": "openweathermap",
         }

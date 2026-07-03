@@ -43,9 +43,10 @@ def test_prototype_weather_card_ui(client, monkeypatch):
     assert city_text == "Test City"
 
     assert "Partly cloudy" in weather_card.text
-    assert "Temperature: 21°C" in weather_card.text
-    assert "Humidity: 64%" in weather_card.text
-    assert "Wind: 5.2 m/s" in weather_card.text
+    assert weather_card.find("div", {"class": "temperature"}).text.strip() == "21°C"
+    assert "Feels like" in weather_card.text
+    assert "Humidity64%" in weather_card.text
+    assert "Wind5.2 m/s" in weather_card.text
 
     icon = weather_card.find("img")
     assert icon is not None
