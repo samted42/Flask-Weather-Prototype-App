@@ -5,7 +5,7 @@ A simple Flask weather app that accepts a city name and displays current weather
 ## Features
 - City search form with live OpenWeatherMap integration
 - Detailed weather display with temperature, feels-like, humidity, wind, pressure, sunrise, sunset, and icon
-- Prototype fallback mode when no OpenWeatherMap API key is provided
+- Fallback mode when no OpenWeatherMap API key is provided
 - Clear error messaging for invalid keys and missing cities
 
 ## Requirements
@@ -29,7 +29,7 @@ A simple Flask weather app that accepts a city name and displays current weather
    ```text
    OPENWEATHERMAP_API_KEY=YOUR_REAL_OPENWEATHERMAP_API_KEY
    ```
-   - If you do not have a key yet, leave the placeholder and the app will run in prototype mode.
+   - If you do not have a key yet, leave the placeholder and the app will run in fallback mode.
 
 ## Running the app
 ```powershell
@@ -44,7 +44,7 @@ http://127.0.0.1:5000/
 
 ## Notes
 - If a valid OpenWeatherMap API key is set, the app will fetch live weather data for the requested city.
-- If the API key is missing or still the placeholder value, the app will fall back to a prototype weather preview.
+- If the API key is missing or still the placeholder value, the app will fall back to a demo weather preview.
 - The app shows extra weather details like feels-like temperature, pressure, sunrise, and sunset.
 - The Flask server runs in development mode with an interactive debugger PIN.
 

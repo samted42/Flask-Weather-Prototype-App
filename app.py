@@ -14,7 +14,7 @@ if OPENWEATHERMAP_API_KEY and OPENWEATHERMAP_API_KEY.strip() != API_KEY_PLACEHOL
     print("OPENWEATHERMAP_API_KEY loaded from environment.")
     print(f"OPENWEATHERMAP_API_KEY length: {len(OPENWEATHERMAP_API_KEY)} characters")
 else:
-    print("OPENWEATHERMAP_API_KEY not loaded or is a placeholder; using prototype mock weather data.")
+    print("OPENWEATHERMAP_API_KEY not loaded or is a placeholder; using fallback mock weather data.")
 
 WEATHER_API_URL = "https://api.openweathermap.org/data/2.5/weather"
 WEATHER_ICON_URL = "https://openweathermap.org/img/wn/{icon}@2x.png"
@@ -45,7 +45,7 @@ def get_mock_weather(city_name: str):
         "sunrise": "6:15 AM",
         "sunset": "8:42 PM",
         "icon": "03d",
-        "source": "prototype",
+        "source": "fallback",
     }
 
 

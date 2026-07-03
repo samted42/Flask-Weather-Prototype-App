@@ -17,7 +17,7 @@ def test_get_mock_weather():
     assert weather["city"] == "London"
     assert weather["temperature"] == 21
     assert weather["description"] == "Partly cloudy"
-    assert weather["source"] == "prototype"
+    assert weather["source"] == "fallback"
 
 
 def test_index_get(client):
@@ -32,7 +32,7 @@ def test_post_empty_city(client):
     assert b"Please enter a city name." in response.data
 
 
-def test_post_prototype_weather(client, monkeypatch):
+def test_post_fallback_weather(client, monkeypatch):
     monkeypatch.setenv("OPENWEATHERMAP_API_KEY", "your_openweathermap_api_key_here")
     response = client.post("/", data={"city": "test city"})
     assert response.status_code == 200

@@ -31,7 +31,7 @@ def test_homepage_ui_elements(client):
     assert "Get Weather" in button.text
 
 
-def test_prototype_weather_card_ui(client, monkeypatch):
+def test_fallback_weather_card_ui(client, monkeypatch):
     monkeypatch.setenv("OPENWEATHERMAP_API_KEY", "your_openweathermap_api_key_here")
     response = client.post("/", data={"city": "test city"})
     soup = BeautifulSoup(response.data, "html.parser")
